@@ -9,11 +9,11 @@
 
 Following regional discrepancies and operational uncertainty regarding state agricultural funding in Maji Ndogo, this technical audit evaluated the integrity, reliability, and analytical value of the statewide agricultural survey ($N = 5,654$ fields across 5 IoT weather stations). 
 
-Initial analyses revealed severe statistical rejections when comparing field data against static reference values, raising initial concerns over data corruption. However, refactoring the analytical pipeline to utilize independent-samples **Welch’s $t$-tests** against raw IoT sensor distributions successfully resolved these alarms, demonstrating full statistical consistency ($p > 0.05$) and proving that field surveys and sensors capture the exact same physical reality.
+Initial analyses revealed statistical rejections when comparing field data against static reference values. Refactoring the analytical pipeline to use independent-samples **Welch’s $t$-tests** against raw IoT sensor distributions yielded no rejection of equal means in the 15 reported station-to-measurement comparisons at the 0.05 significance level ($p > 0.05$). This test does not establish distributional equivalence or confirm the authenticity or integrity of the underlying data.
 
 Key analytical findings establish that agricultural productivity is driven by crop-specific environmental suitability and normalized per-unit yields rather than cumulative acreage volume (with specialized crops like Rice leading median per-unit performance). Furthermore, environmental pollution emerged as the strongest measurable inverse correlate to yield ($r = -0.285$).
 
-While acknowledging structural limitations—specifically spatial autocorrelation and potential socio-economic confounding of the pollution signal—this audit concludes that **the Maji Ndogo agricultural dataset is fully trustworthy for official government planning**. I recommend shifting ministry subsidies from raw volume targets to per-hectare productivity zoning, modernizing environmental monitoring infrastructure to capture rolling real-time distributions, and embedding spatial controls in future survey designs.
+While acknowledging structural limitations—specifically spatial autocorrelation and potential socio-economic confounding of the pollution signal—this audit recommends **cautious use of the Maji Ndogo agricultural dataset for planning**, alongside the need for additional data-quality checks and controls. I recommend shifting ministry subsidies from raw volume targets to per-hectare productivity zoning, modernizing environmental monitoring infrastructure to capture rolling real-time distributions, and embedding spatial controls in future survey designs.
 
 ---
 
@@ -60,12 +60,12 @@ Comparing field rainfall data against static single-point weather station refere
 
 ---
 
-### F-3: Two-Sample Welch’s $t$-Tests Confirm Distributional Alignment and Data Integrity
-When field observations were re-tested against raw continuous IoT sensor logs using independent-samples Welch's $t$-tests ($equal\_var=False$), all 15 station-to-measurement comparisons passed without statistical rejection ($p > 0.05$).
+### F-3: Two-Sample Welch’s $t$-Tests Did Not Reject Equal Means
+When field observations were re-tested against raw continuous IoT sensor logs using independent-samples Welch's $t$-tests ($equal\_var=False$), all 15 station-to-measurement comparisons failed to reject the null hypothesis of equal means at the 0.05 significance level ($p > 0.05$).
 ![two sample t-test](exhibits/t-test.png)
 ![two sample distributions](exhibits/exhibit_f3_welch_two_sample_distributions.png)
 
-*Interpretation:* The field survey team and the IoT weather sensors recorded the exact same physical reality. Natural environmental variation accounts for individual measurement differences, proving that the survey dataset is authentic and uncorrupted.
+*Interpretation:* The Welch tests provide no evidence of a difference in mean values between the field observations and sensor logs at the reported significance level. They do not establish that the distributions are equivalent or that the field survey and sensor data represent identical physical measurements. No conclusion about data authenticity or absence of corruption follows from these tests.
 
 ---
 
@@ -90,9 +90,9 @@ While the refactored pipeline and distributional testing establish a defensible 
 ## 5. Verdict
 
 
-**Yes, the Maji Ndogo agricultural survey dataset can be trusted for official government planning and funding allocation.** 
+**The dataset may inform official planning and funding allocation only with appropriate limitations and additional data-quality checks.**
 
-The apparent data discrepancies flagged during initial one-sample audits were methodological artifacts caused by testing dynamic field observations against static reference constants. Once evaluated using Welch’s independent-samples distributional comparisons against raw IoT logs, the survey data demonstrated full statistical consistency ($p > 0.05$). 
+The apparent data discrepancies flagged during initial one-sample audits resulted from testing dynamic field observations against static reference constants. The Welch tests comparing raw IoT logs with field observations did not reject equal means at the 0.05 significance level ($p > 0.05$); they do not demonstrate distributional equivalence or data integrity.
 
 ### Recommendations
 1. **Shift Subsidies from Volume to Productivity:** The ministry should move away from rewarding raw cumulative acreage and opt to place funding and resources into per-hectare productivity and climate-suitability zoning.
