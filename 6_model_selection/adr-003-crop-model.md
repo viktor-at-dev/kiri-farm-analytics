@@ -23,9 +23,10 @@ Before selecting a model, candidate approaches are judged on:
    * *Pros:* Flexible nonlinear capacity in principle.
    * *Cons:* Wide gap between training and validation curves indicated overfitting, curves did not converge, accuracy was not decisively ahead of simpler models, and compute/tuning cost was high.
    ![neural network inadequecy](figures/neural-network_train.png)
-   ![overall ranking](figures/error_bars.png)
+  
 3. **Options 3–6 — Remaining Four Classical Model Families Evaluated Under Stratified 5-Fold CV (Rejected for Now):**
    The other four classical families tested under stratified 5-fold cross-validation.
+    ![overall ranking](figures/error_bars.png)
    * *Pros:* Diverse tabular modeling assumptions and lower overhead than deep networks.
    * *Cons:* Trail the Random Forest baseline on the current survey evaluation; kept as reference benchmarks rather than the primary baseline.
 
