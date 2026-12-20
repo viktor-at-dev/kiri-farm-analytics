@@ -14,7 +14,7 @@ This table tracks the status of each analytical module. Completed work is marked
 | [Regression Modeling](4_regression_modeling/) | 🟢 **ACTIVE** | Model Card & Dev Log |
 | [Classification DSS](5_classification_dss/) | 🟢 **ACTIVE** | Operations Manual |
 | [Model Selection](6_model_selection/) | 🟢 **ACTIVE**  | Decision Records (ADRs) |
-| [Agricultural Zones](7_agricultural_zones/) | 🔴 Planned | Agricultural Atlas |
+| [Agricultural Zones](7_agricultural_zones/) | 🟢 **ACTIVE**   | Agricultural Atlas |
 | [Maps & Recommenders](8_maps_and_recommenders/) | 🔴 Planned | Stakeholder Briefs |
 | [Text Systems](9_text_systems/) | 🔴 Planned | Succession Dossiers |
 
